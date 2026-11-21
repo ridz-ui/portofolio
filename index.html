@@ -21,14 +21,14 @@
   }
 
   :root {
-    --bg: #f4f2ee;
-    --ink: #0a0a0a;
-    --accent: #7c3aed;
-    --accent-dark: #5b21b6;
-    --accent-soft: #a78bfa;
-    --muted: #6b6b6b;
-    --line: #0a0a0a;
-    --paper: #ffffff;
+    --bg: #07080d;
+    --ink: #f4f3ff;
+    --accent: #a78bfa;
+    --accent-dark: #6d28d9;
+    --accent-soft: #c4b5fd;
+    --muted: #a4a1b3;
+    --line: rgba(196, 181, 253, .34);
+    --paper: rgba(18, 17, 29, .62);
     --nav-h: 72px;
   }
 
@@ -1653,12 +1653,275 @@
       scroll-behavior: auto !important;
     }
   }
+
+  /* ============================================================
+     DARK ANIME / GLASS REDESIGN
+     Foto asli tetap menggunakan file dan isi yang sama.
+  ============================================================ */
+  body {
+    background:
+      radial-gradient(ellipse at 78% 18%, rgba(109,40,217,.18), transparent 34%),
+      radial-gradient(ellipse at 12% 72%, rgba(30,64,175,.14), transparent 32%),
+      #07080d;
+    color: #f4f3ff;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image:
+      linear-gradient(rgba(167,139,250,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(167,139,250,.07) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+  }
+
+  /* Cahaya bergerak seperti visual opening anime */
+  .anime-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 78% 42%, rgba(91,33,182,.20), transparent 30%),
+      radial-gradient(ellipse at 20% 20%, rgba(30,64,175,.12), transparent 26%);
+  }
+  .anime-backdrop::before,
+  .anime-backdrop::after {
+    content: "";
+    position: absolute;
+    width: min(58vw, 720px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: .25;
+    border: 1px solid rgba(196,181,253,.35);
+    box-shadow: 0 0 80px rgba(124,58,237,.18), inset 0 0 80px rgba(124,58,237,.12);
+    animation: animeOrbit 22s linear infinite;
+  }
+  .anime-backdrop::before { right: -18%; top: 8%; }
+  .anime-backdrop::after {
+    width: min(42vw, 520px);
+    left: -16%;
+    bottom: -18%;
+    animation-direction: reverse;
+    animation-duration: 30s;
+  }
+  .anime-light {
+    position: fixed;
+    z-index: 0;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ddd6fe;
+    box-shadow: 0 0 12px 3px rgba(167,139,250,.7);
+    pointer-events: none;
+    animation: animeSpark 8s ease-in-out infinite;
+  }
+  .anime-light.one { top: 22%; left: 12%; }
+  .anime-light.two { top: 68%; right: 16%; animation-delay: -3s; }
+  .anime-light.three { top: 42%; right: 34%; animation-delay: -5s; }
+  @keyframes animeOrbit {
+    from { transform: rotate(0deg) scale(.92); }
+    to { transform: rotate(360deg) scale(1.06); }
+  }
+  @keyframes animeSpark {
+    0%,100% { opacity: .15; transform: translate3d(0,0,0) scale(.7); }
+    50% { opacity: 1; transform: translate3d(18px,-30px,0) scale(1.5); }
+  }
+
+  .blob { opacity: .18; filter: blur(115px); }
+  .blob-1 { background: #7c3aed; }
+  .blob-2 { background: #2563eb; }
+  .blob-3 { background: #c084fc; }
+
+  .navbar {
+    background: rgba(7,8,13,.66);
+    border-bottom: 1px solid rgba(196,181,253,.24);
+    box-shadow: 0 12px 40px rgba(0,0,0,.18);
+  }
+  .logo-mark {
+    background: linear-gradient(135deg,#8b5cf6,#4f46e5);
+    color: white;
+    box-shadow: 0 0 22px rgba(139,92,246,.38);
+  }
+  .nav-links a { color: #d9d5e8; }
+  .nav-links a:hover, .nav-links a.active { color: #c4b5fd; }
+  .nav-links a::after { background: #a78bfa; }
+  .search-btn, .menu-toggle { border-color: rgba(196,181,253,.55); }
+  .search-btn svg { stroke: #e9e4ff; }
+  .search-btn:hover, .menu-toggle:hover { background: #7c3aed; }
+  .menu-toggle span { background: #e9e4ff; }
+
+  .hero { isolation: isolate; }
+  .hero-side, .hero-main {
+    border-color: rgba(196,181,253,.48);
+    background: rgba(13,12,23,.30);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 45px rgba(109,40,217,.08);
+  }
+  .hero-side::before, .hero-side::after,
+  .hero-main::before, .hero-main::after,
+  .photo-frame::before, .photo-frame::after,
+  .desc-box::before, .desc-box::after,
+  .skill-cat::before, .skill-cat::after,
+  .achievement-item::before, .achievement-item::after {
+    background: #a78bfa;
+    box-shadow: 0 0 12px rgba(167,139,250,.55);
+  }
+  .hero-main h1 { color: #f7f4ff; text-shadow: 0 0 34px rgba(167,139,250,.2); }
+  .hero-subtitle {
+    background: rgba(7,8,13,.78);
+    border-color: rgba(196,181,253,.4);
+    color: #e9e4ff;
+    backdrop-filter: blur(12px);
+  }
+  .scroll-hint { color: #aaa4c0; }
+  .scroll-hint .line { background: #51466e; }
+  .scroll-hint .line::after { background: #c4b5fd; }
+
+  section { border-top: 1px solid rgba(196,181,253,.22); }
+  .section-title { color: #f4f3ff; }
+  .section-title span, .about-name span, .info-block h3 span { color: #b9a3ff; }
+  .section-index, .about-label { color: #a4a1b3; }
+
+  /* Foto diletakkan di kanan pada desktop, tanpa mengubah src atau fotonya */
+  .about-grid {
+    grid-template-columns: minmax(0,1.35fr) minmax(280px,.8fr);
+    grid-template-areas: "info photo";
+    align-items: center;
+  }
+  .about-info { grid-area: info; }
+  .photo-frame {
+    grid-area: photo;
+    background: rgba(18,17,29,.34);
+    border: 1px solid rgba(196,181,253,.55);
+    padding: 10px;
+    border-radius: 18px;
+    box-shadow: 0 24px 80px rgba(0,0,0,.42), 0 0 38px rgba(124,58,237,.17);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .photo-frame img {
+    filter: none;
+    border-radius: 11px;
+    max-height: 620px;
+    object-fit: cover;
+  }
+  .photo-frame:hover img { filter: none; transform: scale(1.015); }
+  .cursor-mark svg { fill: #c4b5fd; }
+
+  .status-badge, .desc-box, .touch-card, .skill-cat,
+  .achievement-item, .stat-card, .contact-card {
+    background: rgba(18,17,29,.58);
+    color: #eeeaff;
+    border: 1px solid rgba(196,181,253,.28);
+    box-shadow: 0 14px 42px rgba(0,0,0,.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .status-badge { color: #c9c3da; box-shadow: 0 0 18px rgba(34,197,94,.05); }
+  .contact-card {
+    background: linear-gradient(120deg,rgba(109,40,217,.88),rgba(79,70,229,.82));
+    color: white;
+    border-color: rgba(196,181,253,.55);
+  }
+  .contact-card:hover {
+    background: linear-gradient(120deg,#7c3aed,#4f46e5);
+    box-shadow: 0 14px 36px rgba(109,40,217,.28);
+  }
+  .desc-box { color: #d5d1e2; line-height: 1.85; }
+  .info-block p, .timeline-desc, .skill-cat p { color: #c0bbd0; }
+  .info-block h3, .timeline-title, .skill-cat h4, .ach-content h4 { color: #f2efff; }
+  .touch-card { color: #e7e2f5; }
+  .touch-card::before { background: rgba(109,40,217,.9); }
+  .touch-card:hover { color: white; border-color: #a78bfa; }
+  .touch-card.purple {
+    background: rgba(109,40,217,.78);
+    color: white;
+    border-color: rgba(196,181,253,.55);
+  }
+  .touch-card.purple::before { background: #312e81; }
+  .timeline::before { background: rgba(196,181,253,.35); }
+  .timeline-item::before { background: #0c0b14; border-color: #a78bfa; }
+  .timeline-date, .ach-year, .skill-head span:last-child { color: #b9a3ff; }
+  .timeline-company { color: #aaa4c0; }
+  .skill-cat-icon, .ach-icon {
+    background: linear-gradient(135deg,#7c3aed,#4338ca);
+    color: white;
+    border: 1px solid rgba(221,214,254,.35);
+  }
+  .skill-cat:hover { box-shadow: 0 18px 42px rgba(109,40,217,.2); border-color: #a78bfa; }
+  .skill-bar { background: rgba(196,181,253,.15); }
+  .skill-fill { background: linear-gradient(90deg,#6366f1,#c4b5fd); }
+  .achievement-item { color: #eeeaff; }
+  .achievement-item:hover {
+    background: rgba(91,33,182,.72);
+    color: white;
+    box-shadow: 0 18px 44px rgba(109,40,217,.28);
+  }
+  .ach-pdf-hint { color: #c4b5fd; }
+  .stat-card { color: #eeeaff; }
+  .stat-num { color: #c4b5fd; }
+  .stat-card:hover { background: rgba(91,33,182,.76); }
+  .cta-box {
+    background: linear-gradient(125deg,rgba(76,29,149,.92),rgba(30,27,75,.94));
+    border: 1px solid rgba(196,181,253,.5);
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  }
+  .cta-btn {
+    background: #a78bfa;
+    color: #100b20;
+    border-color: #ddd6fe;
+    box-shadow: 0 8px 24px rgba(167,139,250,.2);
+  }
+  .cta-btn:hover { background: #f5f3ff; color: #171026; }
+  footer { border-color: rgba(196,181,253,.22); color: #aaa4c0; }
+  footer strong { color: #eeeaff; }
+  .progress-bar { background: linear-gradient(90deg,#6366f1,#c4b5fd); }
+  .back-top {
+    background: rgba(91,33,182,.9);
+    border-color: rgba(196,181,253,.6);
+    box-shadow: 0 0 24px rgba(124,58,237,.3);
+  }
+  .pdf-modal-inner {
+    background: #11101b;
+    border-color: rgba(196,181,253,.45);
+  }
+  .pdf-modal-header { background: #171426; border-color: rgba(196,181,253,.2); }
+  .nav-links { background: rgba(7,8,13,.96); }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      grid-template-areas: "photo" "info";
+    }
+    .photo-frame { max-width: 420px; width: 100%; }
+    .nav-links { background: rgba(7,8,13,.97); }
+    .nav-links a.active { background: rgba(109,40,217,.75); color: white; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anime-backdrop::before, .anime-backdrop::after, .anime-light { animation: none !important; }
+  }
+
 </style>
 </head>
 <body>
 
 <!-- Progress bar -->
 <div class="progress-bar" id="progressBar"></div>
+
+<!-- Animated anime-inspired atmosphere -->
+<div class="anime-backdrop" aria-hidden="true"></div>
+<div class="anime-light one" aria-hidden="true"></div>
+<div class="anime-light two" aria-hidden="true"></div>
+<div class="anime-light three" aria-hidden="true"></div>
 
 <!-- Decorative blobs -->
 <div class="blob blob-1"></div>
